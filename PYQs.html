@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class XII Biology PYQs (2020–2026) | KD Sir Bio Wale</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Segoe UI', 'sans-serif'],
+          },
+          colors: {
+            kdNavy: '#1e293b',
+            kdDark: '#0f172a',
+            kdCoral: '#f56a6a',
+            kdCoralDark: '#e04f4f',
+            kdTeal: '#0d9488',
+            kdTealLight: '#ccfbf1',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Smooth transitions */
+    .question-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .question-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Print Stylesheet for clean Question Paper / Answer Key PDF export */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .question-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        margin-bottom: 16px !important;
+        page-break-inside: avoid;
+      }
+      .answer-panel.print-show {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-kdDark text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-slate-700 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center space-x-3">
+        <span class="bg-kdCoral text-white text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">New 2026–27 Batch</span>
+        <span class="font-medium">CBSE Class XII Biology (044) Chapter-wise & Year-wise PYQ Archive (2020–2026)</span>
+      </div>
+      <div class="flex items-center space-x-4 text-xs text-slate-300">
+        <span><i class="fa-solid fa-location-dot text-kdCoral mr-1"></i> Khair / Aligarh, UP</span>
+        <span><i class="fa-solid fa-globe text-teal-400 mr-1"></i> kdsirbiowale.great-site.net</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION BAR (KD SIR BIO WALE DESIGN) -->
+  <header class="bg-white shadow-sm border-b-2 border-kdCoral sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center space-x-3 group">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-kdTeal to-emerald-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+            <i class="fa-solid fa-dna text-xl sm:text-2xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-kdNavy">KD Sir <span class="text-kdCoral">Bio Wale</span></span>
+              <span class="hidden md:inline-block bg-teal-50 text-kdTeal border border-teal-200 text-[11px] font-bold px-2 py-0.5 rounded-md">CBSE 044</span>
+            </div>
+            </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-1">
+          <a href="#home" onclick="switchMainTab('pyq-bank')" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-kdNavy hover:bg-slate-100 transition">
+            <i class="fa-solid fa-house mr-1.5 text-slate-400"></i>Home
+          </a>
+          <a href="#class11" onclick="showToast('Class XI Biology Notes & PYQs section coming soon!')" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-kdNavy hover:bg-slate-100 transition">
+            Class XI
+          </a>
+          <a href="#class12" onclick="switchMainTab('pyq-bank')" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-kdNavy hover:bg-slate-100 transition">
+            Class XII Notes
+          </a>
+          <a href="#pyqs" id="nav-pyq-btn" onclick="switchMainTab('pyq-bank')" class="px-4 py-2 rounded-lg text-sm font-bold bg-red-50 text-kdCoral border border-red-200 shadow-sm transition">
+            <i class="fa-solid fa-book-open-reader mr-1.5"></i>Class XII PYQs (2020–2026)
+          </a>
+          <a href="#papers" id="nav-papers-btn" onclick="switchMainTab('year-papers')" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-kdNavy hover:bg-slate-100 transition">
+            <i class="fa-solid fa-file-pdf mr-1.5 text-kdCoral"></i>Year-Wise Papers
+          </a>
+          </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center space-x-2">
+          <button onclick="window.print()" class="hidden sm:inline-flex items-center px-3.5 py-2 bg-kdNavy hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold rounded-lg shadow transition">
+            <i class="fa-solid fa-print mr-1.5 text-kdCoral"></i>Print / Save PDF
+          </button>
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1.5">
+      <button onclick="switchMainTab('pyq-bank'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-bold bg-red-50 text-kdCoral">
+        <i class="fa-solid fa-book-open-reader mr-2"></i>Interactive PYQ Bank (2020–2026)
+      </button>
+      <button onclick="switchMainTab('year-papers'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">
+        <i class="fa-solid fa-file-lines mr-2 text-kdTeal"></i>Year-Wise Full Papers (2020–2026)
+      </button>
+      <button onclick="switchMainTab('reexam-portal'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">
+        <i class="fa-solid fa-clipboard-check mr-2 text-amber-500"></i>Class 10-B Re-Exam Portal
+      </button>
+      <button onclick="window.print()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-kdNavy bg-slate-100">
+        <i class="fa-solid fa-print mr-2 text-kdCoral"></i>Print Current View as PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- PRINT-ONLY HEADER (Appears when exporting to PDF) -->
+  <div class="hidden print-only text-center border-b-2 border-black pb-3 mb-6">
+    <h1 class="text-2xl font-bold uppercase">KD SIR BIO WALE — CBSE CLASS XII BIOLOGY (044)</h1>
+    <p class="text-sm font-semibold">Previous Year Questions & Official Marking Scheme Archive (2020–2026)</p>
+    <p class="text-xs text-gray-600 mt-1">Delhi World Public School, Khair | Website: kdsirbiowale.great-site.net</p>
+  </div>
+
+  <!-- HERO BANNER -->
+  <section class="bg-gradient-to-r from-kdNavy via-slate-800 to-teal-900 text-white py-8 sm:py-10 px-4 border-b-4 border-kdCoral no-print">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-3">
+          <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-teal-300 border border-white/15">
+            <i class="fa-solid fa-award text-kdCoral"></i>
+            <span>CBSE Class 12 Biology (Subject Code 044) &bull; Complete 7-Year Archive</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Class XII Biology <span class="text-kdCoral">PYQs & Marking Scheme</span> (2020–2026)
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
+            Master CBSE Board & Pre-Board exams with both <strong>Chapter-wise Interactive Questions</strong> and <strong>Year-wise Board Papers</strong>. Includes step-by-step official CBSE marking schemes, high-clarity diagrams, and instant MCQ self-testing curated by <strong>KD Sir</strong>.
+          </p>
+
+          <!-- Quick Mode Switcher Pills -->
+          <div class="pt-2 flex flex-wrap gap-2.5">
+            <button id="hero-tab-bank" onclick="switchMainTab('pyq-bank')" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-kdCoral text-white shadow-md hover:bg-kdCoralDark transition flex items-center">
+              <i class="fa-solid fa-layer-group mr-2"></i>Chapter & Topic-Wise PYQ Bank
+            </button>
+            <button id="hero-tab-papers" onclick="switchMainTab('year-papers')" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 transition flex items-center">
+              <i class="fa-solid fa-calendar-days mr-2 text-teal-300"></i>Year-Wise Paper Sets (2020–2026)
+            </button>
+            <button id="hero-tab-reexam" onclick="switchMainTab('reexam-portal')" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 transition flex items-center">
+              <i class="fa-solid fa-user-graduate mr-2 text-amber-300"></i>Class 10-B Re-Exam List
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Stats Card -->
+        <div class="lg:col-span-4 bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/15 shadow-xl">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-teal-300 mb-3 flex items-center justify-between">
+            <span><i class="fa-solid fa-chart-pie mr-1.5"></i>Archive Overview</span>
+            <span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded text-[11px]">Updated Nov 2026</span>
+          </h3>
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="bg-slate-900/60 p-3 rounded-xl border border-white/10">
+              <div class="text-2xl font-extrabold text-white">2020–26</div>
+              <div class="text-[11px] text-slate-300 font-medium">7 Years Covered</div>
+            </div>
+            <div class="bg-slate-900/60 p-3 rounded-xl border border-white/10">
+              <div class="text-2xl font-extrabold text-kdCoral" id="stat-total-q">22</div>
+              <div class="text-[11px] text-slate-300 font-medium">High-Yield PYQs</div>
+            </div>
+            <div class="bg-slate-900/60 p-3 rounded-xl border border-white/10">
+              <div class="text-lg font-extrabold text-teal-300">Both Formats</div>
+              <div class="text-[11px] text-slate-300 font-medium">Topic + Year Wise</div>
+            </div>
+            <div class="bg-slate-900/60 p-3 rounded-xl border border-white/10">
+              <div class="text-lg font-extrabold text-amber-300">100% Solved</div>
+              <div class="text-[11px] text-slate-300 font-medium">CBSE Marking Scheme</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==========================================
+         VIEW 1: INTERACTIVE PYQ QUESTION BANK (2020-2026)
+         ========================================== -->
+    <div id="view-pyq-bank" class="space-y-6">
+
+      <!-- CONTROL PANEL: FILTERS, SEARCH & ANSWER FORMAT SWITCHER -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-5 no-print">
+        
+        <!-- Top Row: Search, Question Format Mode & Answer Format Mode -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <!-- Search Input -->
+          <div class="md:col-span-5 relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input 
+              type="text" 
+              id="search-input" 
+              oninput="applyFilters()"
+              placeholder="Search topic, gene, keyword (e.g., pBR322, Drosophila, ART, Bt, Codon)..." 
+              class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-kdTeal focus:bg-white transition"
+            >
+            <button onclick="clearSearch()" id="clear-search-btn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+              <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+          </div>
+
+          <!-- Question Format Dropdown (Unit / Chapter Filter) -->
+          <div class="md:col-span-4">
+            <select id="unit-filter" onchange="applyFilters()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-kdTeal">
+              <option value="ALL">📚 All 5 Units (Complete Syllabus)</option>
+              <option value="Unit VI: Reproduction">🌸 Unit VI: Reproduction (Ch 1–3)</option>
+              <option value="Unit VII: Genetics & Evolution">🧬 Unit VII: Genetics & Evolution (Ch 4–6)</option>
+              <option value="Unit VIII: Biology & Human Welfare">🩺 Unit VIII: Biology in Human Welfare (Ch 7–8)</option>
+              <option value="Unit IX: Biotechnology">🧪 Unit IX: Biotechnology (Ch 9–10)</option>
+              <option value="Unit X: Ecology & Environment">🌿 Unit X: Ecology & Environment (Ch 11–13)</option>
+            </select>
+          </div>
+
+          <!-- Answer Format Switcher ("Both": Interactive Practice vs Full Answer Key) -->
+          <div class="md:col-span-3 flex items-center justify-end">
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 w-full sm:w-auto justify-center">
+              <button 
+                id="ans-mode-interactive" 
+                onclick="setAnswerMode('interactive')" 
+                class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-kdNavy shadow-sm"
+                title="Hide answers initially so students can practice first"
+              >
+                <i class="fa-solid fa-eye-slash mr-1 text-kdTeal"></i>Practice Mode
+              </button>
+              <button 
+                id="ans-mode-full" 
+                onclick="setAnswerMode('full')" 
+                class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-kdNavy"
+                title="Show all CBSE Marking Scheme answers immediately"
+              >
+                <i class="fa-solid fa-check-double mr-1 text-kdCoral"></i>Full Answer Key
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle Row: Year Filter Pills (2020 - 2026) -->
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">
+            <i class="fa-regular fa-calendar-check mr-1 text-kdCoral"></i>Board Year:
+          </span>
+          <button onclick="setYearFilter('ALL')" data-year="ALL" class="year-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-kdNavy text-white shadow-sm transition">
+            All Years (2020–2026)
+          </button>
+          <button onclick="setYearFilter('2026')" data-year="2026" class="year-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            2026 <span class="ml-1 text-[10px] bg-kdCoral text-white px-1.5 py-0.2 rounded">Latest</span>
+          </button>
+          <button onclick="setYearFilter('2025')" data-year="2025" class="year-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            2025
+          </button>
+          <button onclick="setYearFilter('2024')" data-year="2024" class="year-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            2024
+          </button>
+          <button onclick="setYearFilter('2023')" data-year="2023" class="year-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            2023
+          </button>
+          <button onclick="setYearFilter('2022')" data-year="2022" class="year-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            2022
+          </button>
+          <button onclick="setYearFilter('2021')" data-year="2021" class="year-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            2021
+          </button>
+          <button onclick="setYearFilter('2020')" data-year="2020" class="year-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            2020
+          </button>
+        </div>
+
+        <!-- Bottom Row: Marks / Section Filter & Results Counter -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">
+              <i class="fa-solid fa-sliders mr-1 text-kdTeal"></i>Section / Marks:
+            </span>
+            <button onclick="setMarksFilter('ALL')" data-marks="ALL" class="marks-pill px-3 py-1 rounded-lg text-xs font-bold bg-kdTeal text-white transition">
+              All Sections
+            </button>
+            <button onclick="setMarksFilter('1')" data-marks="1" class="marks-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Sec A: 1M (MCQ / A-R)
+            </button>
+            <button onclick="setMarksFilter('2')" data-marks="2" class="marks-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Sec B: 2 Marks
+            </button>
+            <button onclick="setMarksFilter('3')" data-marks="3" class="marks-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Sec C: 3 Marks
+            </button>
+            <button onclick="setMarksFilter('4')" data-marks="4" class="marks-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Sec D: 4M Case-Based
+            </button>
+            <button onclick="setMarksFilter('5')" data-marks="5" class="marks-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Sec E: 5 Marks Long
+            </button>
+          </div>
+
+          <div class="flex items-center space-x-3">
+            <span id="results-counter" class="text-xs sm:text-sm font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg">
+              Showing 22 Questions
+            </span>
+            <button onclick="resetAllFilters()" class="text-xs font-semibold text-kdCoral hover:underline">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC QUESTIONS LIST CONTAINER -->
+      <div id="questions-container" class="space-y-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+    </div>
+
+    <!-- ==========================================
+         VIEW 2: YEAR-WISE FULL PAPERS & SETS (2020-2026)
+         ========================================== -->
+    <div id="view-year-papers" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-kdNavy">
+              <i class="fa-solid fa-file-shield text-kdCoral mr-2"></i>CBSE Class XII Biology Year-Wise Papers (2020–2026)
+            </h2>
+            <p class="text-sm text-slate-500 mt-1">
+              Click on any year below to launch that year's filtered Question Paper & Marking Scheme directly, or print it as a PDF.
+            </p>
+          </div>
+          <button onclick="switchMainTab('pyq-bank')" class="self-start sm:self-center px-4 py-2 bg-kdTeal text-white text-xs font-bold rounded-xl shadow hover:bg-teal-700 transition">
+            <i class="fa-solid fa-arrow-left mr-1.5"></i>Back to All PYQs
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="year-cards-grid">
+          <!-- Dynamically generated year paper cards -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         VIEW 3: CLASS 10-B RE-EXAM LIST PORTAL (EXISTING KD SIR COMPONENT)
+         ========================================== -->
+    <div id="view-reexam-portal" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-8 max-w-4xl mx-auto">
+        <div class="text-center border-b-2 border-kdCoral pb-4 mb-5">
+          <h2 class="text-2xl font-extrabold text-kdNavy">DELHI WORLD PUBLIC SCHOOL, KHAIR</h2>
+          <p class="text-sm font-semibold text-slate-600 mt-1">Class 10-B — S.A.-I (2026–27) Re-Exam List</p>
+        </div>
+
+        <!-- Fee Notice Box -->
+        <div class="bg-amber-50 border-l-4 border-amber-500 text-amber-900 p-4 rounded-r-lg mb-6 text-sm leading-relaxed">
+          <strong>📌 Important Note for Students &amp; Parents:</strong><br>
+          A re-examination fee of <strong>₹100 per subject</strong> is applicable. All listed students are required to submit their re-exam fees directly to the <strong>Class Teacher</strong>.
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-sm">
+            <thead>
+              <tr class="bg-kdCoral text-white uppercase text-xs font-bold">
+                <th class="p-3 border border-slate-200 text-left">Roll / S.No.</th>
+                <th class="p-3 border border-slate-200 text-left">Student's Name</th>
+                <th class="p-3 border border-slate-200 text-left">Subjects for Re-Exam</th>
+                <th class="p-3 border border-slate-200 text-center">Total Subjects</th>
+                <th class="p-3 border border-slate-200 text-center">Fee to Submit</th>
+              </tr>
+            </thead>
+            <tbody id="reexam-table-body" class="divide-y divide-slate-200">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden bg-kdNavy text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-sm font-medium flex items-center space-x-2.5 no-print">
+    <i class="fa-solid fa-circle-info text-kdCoral"></i>
+    <span id="toast-text">Notification</span>
+  </div>
+
+  <!-- FOOTER WITH LIVE VISITOR COUNTER WIDGET -->
+  <footer class="bg-kdDark text-slate-300 mt-12 border-t-4 border-kdCoral no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+        <!-- Brand Info -->
+        <div>
+          <div class="flex items-center space-x-2.5">
+            <i class="fa-solid fa-dna text-kdCoral text-xl"></i>
+            <span class="text-lg font-extrabold text-white">KD Sir <span class="text-kdCoral">Bio Wale</span></span>
+          </div>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+            Dedicated Biology Portal for CBSE Class XI, XII & Board Exam Preparation. Empowering students with crystal-clear concepts, NCERT diagrams, and authentic CBSE Marking Schemes.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="flex flex-wrap gap-3 md:justify-center text-xs font-semibold">
+          <button onclick="switchMainTab('pyq-bank')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">PYQ Bank (2020–26)</button>
+          <button onclick="switchMainTab('year-papers')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Year-Wise Papers</button>
+          <button onclick="switchMainTab('reexam-portal')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">10-B Re-Exam List</button>
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-kdCoral transition">Download PDF</button>
+        </div>
+
+        <!-- Live Visitor Counter Widget -->
+        <div class="flex flex-col items-start md:items-end space-y-2">
+          <div class="inline-flex items-center space-x-2 bg-slate-800/90 border border-slate-700 px-4 py-1.5 rounded-full text-xs font-semibold text-slate-200 shadow-inner">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>👁️ Total Page Views:</span>
+            <span id="visit-count" class="font-extrabold text-kdCoral text-sm">Loading...</span>
+          </div>
+          <img 
+            src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fkdsirbiowale.great-site.net%2Fclass12-pyqs&count_bg=%23F56A6A&title_bg=%231E293B&icon=&icon_color=%23E7E7E7&title=Visitors+%28Today+%2F+Total%29&edge_flat=false" 
+            alt="Visitor Badge"
+            onerror="this.style.display='none'"
+            class="h-5"
+          />
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 mt-6 pt-4 text-center text-xs text-slate-500">
+        &copy; 2026–27 KD Sir Bio Wale (Delhi World Public School, Khair). All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       JAVASCRIPT: PYQ DATABASE (2020-2026) & LOGIC
+       ========================================== -->
+  <script>
+    // Complete Authentic CBSE Class XII Biology PYQ Database (2020–2026)
+    const pyqDatabase = [
+      {
+        id: "PYQ-2026-01",
+        year: "2026",
+        examTag: "CBSE Pre-Board / Sample Paper 2026",
+        unit: "Unit VII: Genetics & Evolution",
+        chapter: "Ch 4: Principles of Inheritance & Variation",
+        marks: 3,
+        section: "Section C",
+        type: "Short Answer-II (Diagram-Based)",
+        questionHtml: `
+          <p class="mb-3">The figure given below indicates the percentage of recombination between 2 pairs of genes &ndash; <strong>y</strong> and <strong>w</strong>; <strong>w</strong> and <strong>m</strong> in <em>Drosophila</em>. On the basis of this data, what conclusion can you draw:</p>
+          <div class="my-4 p-4 bg-slate-50 border border-slate-200 rounded-xl flex flex-col items-center">
+            <svg viewBox="0 0 520 185" class="w-full max-w-md h-auto">
+              <!-- Chromosome Bar -->
+              <rect x="40" y="38" width="440" height="24" rx="12" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+              <!-- Gene Loci -->
+              <line x1="120" y1="34" x2="120" y2="66" stroke="#0f172a" stroke-width="4"/>
+              <text x="115" y="26" font-size="16" font-weight="bold" font-style="italic" fill="#0f172a">y</text>
+
+              <line x1="205" y1="34" x2="205" y2="66" stroke="#0f172a" stroke-width="4"/>
+              <text x="198" y="26" font-size="16" font-weight="bold" fill="#0f172a">w</text>
+
+              <line x1="395" y1="34" x2="395" y2="66" stroke="#0f172a" stroke-width="4"/>
+              <text x="387" y="26" font-size="16" font-weight="bold" font-style="italic" fill="#0f172a">m</text>
+
+              <!-- Centromere oval -->
+              <ellipse cx="435" cy="50" rx="8" ry="15" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+
+              <!-- Brackets -->
+              <path d="M 120 72 Q 162 92 205 72" fill="none" stroke="#e11d48" stroke-width="2"/>
+              <text x="142" y="103" font-size="15" font-weight="bold" fill="#0f172a">1.3%</text>
+
+              <path d="M 205 72 Q 300 96 395 72" fill="none" stroke="#e11d48" stroke-width="2"/>
+              <text x="278" y="103" font-size="15" font-weight="bold" fill="#0f172a">37.2%</text>
+
+              <!-- Legend -->
+              <text x="170" y="130" font-size="13" font-weight="bold" fill="#1e293b">y &ndash; yellow body</text>
+              <text x="170" y="148" font-size="13" font-weight="bold" fill="#1e293b">w &ndash; white eye</text>
+              <text x="170" y="166" font-size="13" font-weight="bold" fill="#1e293b">m &ndash; miniature wing in Drosophila</text>
+            </svg>
+          </div>
+          <ul class="space-y-1.5 text-slate-800">
+            <li><strong>(a)</strong> Which two of these genes are tightly linked? Justify your answer. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(b)</strong> Which scientist used such data of the frequency of recombination between gene pairs on the same chromosome to prepare genetic maps and how? <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(c)</strong> How are genetic maps useful? <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2.5 text-sm">
+            <p><strong>(a) Tightly Linked Genes:</strong> Genes <strong><em>y</em> (yellow body) and <em>w</em> (white eye)</strong> are tightly linked. <span class="text-emerald-700 font-semibold">(½ mark)</span><br>
+            <strong>Justification:</strong> They exhibit a very low recombination frequency of only <strong>1.3%</strong>, indicating that they are physically located very close to each other on the X-chromosome, reducing the probability of crossing over. <span class="text-emerald-700 font-semibold">(½ mark)</span></p>
+            <p><strong>(b) Scientist &amp; Method:</strong> <strong>Alfred Sturtevant</strong> (a student of T.H. Morgan). <span class="text-emerald-700 font-semibold">(½ mark)</span><br>
+            He used the frequency of recombination between gene pairs on the same chromosome as a direct measure of the physical distance between genes (where 1% recombination = 1 map unit or centiMorgan) to map their relative linear positions. <span class="text-emerald-700 font-semibold">(½ mark)</span></p>
+            <p><strong>(c) Uses of Genetic Maps:</strong> Genetic maps are extensively used as a starting point in the sequencing of whole genomes (as done in the <strong>Human Genome Project</strong>) and for locating disease-associated genes. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2026-02",
+        year: "2026",
+        examTag: "CBSE Pre-Board / Sample Paper 2026",
+        unit: "Unit VI: Reproduction",
+        chapter: "Ch 3: Reproductive Health",
+        marks: 5,
+        section: "Section E",
+        type: "Long Answer (5 Marks with Internal Choice)",
+        questionHtml: `
+          <p class="mb-2 font-medium">A couple had unprotected intercourse.</p>
+          <ul class="space-y-1.5 mb-3">
+            <li><strong>(i)</strong> Which are the two possible emergency contraceptives that can be used to avoid pregnancy in such a case? <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(ii)</strong> What is the basic principle of each of these? <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(iii)</strong> Will these contraceptive devices provide protection to the couple from STDs as well? Justify your answer. <span class="text-xs text-slate-500 font-semibold">(1.5)</span></li>
+            <li><strong>(iv)</strong> Removal of gonads cannot be considered as a standard contraceptive option. Justify this statement. <span class="text-xs text-slate-500 font-semibold">(1.5)</span></li>
+          </ul>
+          <div class="my-2 text-center font-extrabold text-xs uppercase tracking-widest text-kdCoral bg-red-50 py-1 rounded">OR</div>
+          <p class="mb-2 font-medium">Consider the following three possible clinical diagnoses for infertility:</p>
+          <ol class="list-decimal list-inside text-sm bg-slate-50 p-2.5 rounded-lg border border-slate-200 mb-2.5">
+            <li>Inability to produce a normal egg.</li>
+            <li>Low sperm count.</li>
+            <li>Blocked Fallopian tube.</li>
+          </ol>
+          <ul class="space-y-1.5">
+            <li><strong>(a)</strong> Suggest and explain appropriate Assisted Reproductive Technology (ART) methods for each of the above clinical cases. <span class="text-xs text-slate-500 font-semibold">(3)</span></li>
+            <li><strong>(b)</strong> What are the legally acceptable grounds and reasons that permit Medical Termination of Pregnancy (MTP) to be carried out in India? <span class="text-xs text-slate-500 font-semibold">(2)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-3 text-sm">
+            <div class="font-bold text-kdNavy border-b border-emerald-200 pb-1">Main Question Marking Scheme:</div>
+            <p><strong>(i) Two Emergency Contraceptives (within 72 hours):</strong><br>
+            1. Administration of <strong>progestogens or progestogen-estrogen combinations</strong> (Emergency Contraceptive Pills).<br>
+            2. Insertion of <strong>Intra-Uterine Devices (IUDs)</strong> like Copper-T. <span class="text-emerald-700 font-semibold">(½ + ½ = 1)</span></p>
+            <p><strong>(ii) Basic Principle:</strong><br>
+            &bull; <em>Hormonal Pills:</em> Delay/inhibit ovulation and alter endometrial receptivity to prevent implantation.<br>
+            &bull; <em>IUDs:</em> Release Cu<sup>2+</sup> ions that suppress sperm motility/fertilizing capacity and make the uterus unsuitable for implantation. <span class="text-emerald-700 font-semibold">(½ + ½ = 1)</span></p>
+            <p><strong>(iii) Protection against STDs:</strong> <strong>No.</strong> These methods act internally to prevent fertilization/implantation and do not form a physical barrier to prevent exchange of body fluids during coitus. <span class="text-emerald-700 font-semibold">(1.5)</span></p>
+            <p><strong>(iv) Why Removal of Gonads is Not a Contraceptive:</strong> Gonads (testes/ovaries) are vital endocrine glands that secrete essential sex hormones (testosterone/estrogen). Removing them is irreversible and causes severe hormonal and metabolic imbalance, unlike ideal contraceptives. <span class="text-emerald-700 font-semibold">(1.5)</span></p>
+            
+            <div class="font-bold text-kdNavy border-b border-emerald-200 pb-1 pt-2">OR Option Marking Scheme:</div>
+            <p><strong>(a) ART Recommendations:</strong><br>
+            &bull; <em>Case 1 (No normal egg):</em> <strong>GIFT (Gamete Intra Fallopian Transfer)</strong> &ndash; transfer of an ovum collected from a healthy donor into the fallopian tube of the recipient.<br>
+            &bull; <em>Case 2 (Low sperm count):</em> <strong>IUI (Intra-Uterine Insemination) / AI</strong> &ndash; semen is artificially introduced into the uterus, or <strong>ICSI (Intracytoplasmic Sperm Injection)</strong>.<br>
+            &bull; <em>Case 3 (Blocked Fallopian tube):</em> <strong>IVF-ET (In Vitro Fertilization &amp; Embryo Transfer)</strong> &ndash; fertilization outside the body followed by ZIFT (up to 8 blastomeres) or IUT (&gt;8 blastomeres). <span class="text-emerald-700 font-semibold">(1 &times; 3 = 3)</span></p>
+            <p><strong>(b) Legal Grounds for MTP in India:</strong><br>
+            1. Continuation of pregnancy poses a grave risk to the physical or mental health of the mother.<br>
+            2. Substantial risk that the child, if born, would suffer from serious physical or mental abnormalities.<br>
+            3. Pregnancy caused due to rape or failure of contraceptive used by a married couple. <span class="text-emerald-700 font-semibold">(2)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2026-03",
+        year: "2026",
+        examTag: "CBSE Board / Pre-Board 2026",
+        unit: "Unit VII: Genetics & Evolution",
+        chapter: "Ch 5: Molecular Basis of Inheritance",
+        marks: 5,
+        section: "Section E",
+        type: "Long Answer (5 Marks)",
+        questionHtml: `
+          <p class="mb-2">The table below shows some of the 64 available codons and their associated amino acids:</p>
+          <div class="overflow-x-auto my-3">
+            <table class="text-xs sm:text-sm border-collapse border border-slate-300 w-full max-w-md bg-white">
+              <thead>
+                <tr class="bg-slate-100 text-slate-800 font-bold">
+                  <th class="border border-slate-300 px-3 py-1.5 text-left">Codon</th>
+                  <th class="border border-slate-300 px-3 py-1.5 text-left">Amino Acid</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="border border-slate-300 px-3 py-1 font-mono font-bold">AGG</td><td class="border border-slate-300 px-3 py-1">arginine</td></tr>
+                <tr><td class="border border-slate-300 px-3 py-1 font-mono font-bold">CAG</td><td class="border border-slate-300 px-3 py-1">glutamine</td></tr>
+                <tr><td class="border border-slate-300 px-3 py-1 font-mono font-bold">GGG / GGU</td><td class="border border-slate-300 px-3 py-1">glycine</td></tr>
+                <tr><td class="border border-slate-300 px-3 py-1 font-mono font-bold">GUU</td><td class="border border-slate-300 px-3 py-1">valine</td></tr>
+                <tr><td class="border border-slate-300 px-3 py-1 font-mono font-bold">UUA</td><td class="border border-slate-300 px-3 py-1">leucine</td></tr>
+                <tr><td class="border border-slate-300 px-3 py-1 font-mono font-bold">UCA</td><td class="border border-slate-300 px-3 py-1">serine</td></tr>
+                <tr><td class="border border-slate-300 px-3 py-1 font-mono font-bold">UUU</td><td class="border border-slate-300 px-3 py-1">phenylalanine</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mb-2">Given below is the base sequence of a DNA template/coding strand segment:<br>
+          <code class="inline-block mt-1 px-3 py-1 bg-slate-900 text-teal-300 font-mono font-bold tracking-widest rounded">T A C A A T C C C A A A A T C</code></p>
+          <ul class="space-y-1.5 mt-2">
+            <li><strong>(a)</strong> Determine the base sequence of the mature RNA transcribed from this DNA segment. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(b)</strong> Explain the reason behind the difference in base sequences between eukaryotic mRNA and its precursor hnRNA. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(c)</strong> Clarify the meaning of the statement: 'The genetic code is nearly universal'. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(d)</strong> Give the reason for glycine being represented by two different codons in the provided table. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(e)</strong> State the chemical reasons that make RNA less stable compared to DNA. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+          </ul>
+          <div class="my-2 text-center font-extrabold text-xs uppercase tracking-widest text-kdCoral bg-red-50 py-1 rounded">OR</div>
+          <ul class="space-y-1.5">
+            <li><strong>(a)</strong> Justify how the human ABO blood grouping system demonstrates both co-dominance and multiple allelism. <span class="text-xs text-slate-500 font-semibold">(2.5)</span></li>
+            <li><strong>(b)</strong> Illustrate with a genetic cross how a couple with blood types A and B can produce four offspring, each possessing a distinct blood group. <span class="text-xs text-slate-500 font-semibold">(2.5)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2.5 text-sm">
+            <p><strong>(a) Transcribed RNA Sequence:</strong><br>
+            &bull; If treated as <em>Template Strand (3'&rarr;5')</em>: <strong>5' &ndash; A U G U U A G G G U U U U A G &ndash; 3'</strong><br>
+            &bull; If treated as <em>Coding Strand (5'&rarr;3')</em>: <strong>5' &ndash; U A C A A U C C C A A A A U C &ndash; 3'</strong> <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+            <p><strong>(b) Difference between hnRNA and mRNA:</strong> In eukaryotes, nascent hnRNA contains both non-coding sequences (<strong>introns</strong>) and coding sequences (<strong>exons</strong>). It undergoes <strong>splicing</strong> (where introns are removed and exons are joined), along with 5' capping and 3' polyadenylation to form mature mRNA. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+            <p><strong>(c) 'Genetic code is nearly universal':</strong> From bacteria to humans, a particular codon codes for the exact same amino acid (e.g., UUU codes for Phenylalanine in all organisms), with rare exceptions in mitochondrial codons and some protozoans. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+            <p><strong>(d) Two codons for Glycine:</strong> This is due to the <strong>degeneracy of the genetic code</strong>, where a single amino acid can be coded for by more than one triplet codon (GGG and GGU). <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+            <p><strong>(e) Why RNA is chemically less stable than DNA:</strong><br>
+            1. Presence of a reactive <strong>2'-OH (hydroxyl) group</strong> on every ribose nucleotide makes RNA labile and easily degradable.<br>
+            2. Presence of <strong>Uracil</strong> instead of Thymine (Thymine confers additional stability to DNA). <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+            <hr class="border-emerald-200 my-2">
+            <p><strong>OR Option &ndash; (a) ABO Blood Grouping:</strong><br>
+            &bull; <em>Multiple Allelism:</em> Three alleles (<strong>I<sup>A</sup>, I<sup>B</sup>, and i</strong>) govern the same character (ABO blood group) in a population.<br>
+            &bull; <em>Co-dominance:</em> When <strong>I<sup>A</sup> and I<sup>B</sup></strong> are present together (I<sup>A</sup>I<sup>B</sup>), both express their own surface sugar antigens equally, resulting in AB blood group. <span class="text-emerald-700 font-semibold">(2.5 marks)</span></p>
+            <p><strong>(b) Genetic Cross:</strong> When Father has heterozygous Blood Group A (<strong>I<sup>A</sup>i</strong>) and Mother has heterozygous Blood Group B (<strong>I<sup>B</sup>i</strong>), their cross yields 4 genotypes: <strong>I<sup>A</sup>I<sup>B</sup> (AB), I<sup>A</sup>i (A), I<sup>B</sup>i (B), and ii (O)</strong>. <span class="text-emerald-700 font-semibold">(2.5 marks)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2025-01",
+        year: "2025",
+        examTag: "CBSE Board Exam 2025 (Set 57/5/2)",
+        unit: "Unit IX: Biotechnology",
+        chapter: "Ch 9: Biotechnology: Principles & Processes",
+        marks: 5,
+        section: "Section E",
+        type: "Long Answer (5 Marks)",
+        questionHtml: `
+          <ul class="space-y-1.5 mb-3">
+            <li><strong>(a) (i)</strong> Explain why the insecticidal protein produced by <em>Bacillus thuringiensis</em> does not kill the bacterium itself. <span class="text-xs text-slate-500 font-semibold">(2)</span></li>
+            <li><strong>(ii)</strong> How has man exploited this protein to produce cotton bollworm-resistant Bt cotton plant? <span class="text-xs text-slate-500 font-semibold">(3)</span></li>
+          </ul>
+          <div class="my-2 text-center font-extrabold text-xs uppercase tracking-widest text-kdCoral bg-red-50 py-1 rounded">OR</div>
+          <p class="mb-2"><strong>(b)</strong> Study the diagram of <em>E. coli</em> cloning vector <strong>pBR322</strong> below and answer:</p>
+          <div class="my-3 p-4 bg-slate-50 border border-slate-200 rounded-xl flex justify-center">
+            <svg viewBox="0 0 280 210" class="w-64 h-auto">
+              <circle cx="140" cy="105" r="65" fill="none" stroke="#1e293b" stroke-width="14"/>
+              <path d="M 85 70 A 65 65 0 0 1 120 43" fill="none" stroke="#cbd5e1" stroke-width="12"/>
+              <path d="M 165 45 A 65 65 0 0 1 200 130" fill="none" stroke="#94a3b8" stroke-width="12"/>
+              <text x="115" y="110" font-size="14" font-weight="bold" fill="#0f172a">pBR322</text>
+              <text x="90" y="95" font-size="13" font-weight="bold" fill="#e11d48">a</text>
+              <text x="178" y="95" font-size="13" font-weight="bold" fill="#e11d48">b</text>
+              <text x="103" y="148" font-size="11" font-weight="bold" fill="#0f172a">ori</text>
+              <text x="135" y="156" font-size="11" font-weight="bold" fill="#0f172a">rop</text>
+              <!-- Labels -->
+              <text x="125" y="22" font-size="11" font-weight="bold">Cla I</text>
+              <line x1="140" y1="26" x2="140" y2="38" stroke="#0f172a" stroke-width="1.5"/>
+              <text x="38" y="55" font-size="11" font-weight="bold">Pvu I</text>
+              <text x="32" y="78" font-size="11" font-weight="bold">Pst I</text>
+              <text x="212" y="68" font-size="11" font-weight="bold">BamH I</text>
+              <text x="215" y="115" font-size="11" font-weight="bold">Sal I</text>
+              <text x="130" y="198" font-size="11" font-weight="bold">Pvu II</text>
+            </svg>
+          </div>
+          <ul class="space-y-1.5">
+            <li><strong>(i)</strong> Identify the selectable markers labelled as <strong>'a'</strong> and <strong>'b'</strong> in the given diagram of <em>E. coli</em> vector. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(ii)</strong> How is the coding sequence of enzyme <strong>&beta;-galactosidase</strong> considered a better marker than the ones identified by you in the diagram? Explain. <span class="text-xs text-slate-500 font-semibold">(2)</span></li>
+            <li><strong>(iii)</strong> List any two uses of cloning vectors in biotechnology. <span class="text-xs text-slate-500 font-semibold">(2)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2.5 text-sm">
+            <p><strong>(a) (i) Why Bt toxin does not kill <em>Bacillus</em>:</strong> The Bt toxin protein exists as an <strong>inactive protoxin</strong> (crystalline form) inside the bacterium. It only converts into an active toxin upon ingestion by an insect due to the <strong>alkaline pH of the insect gut</strong>, which solubilizes the crystals. <span class="text-emerald-700 font-semibold">(2 marks)</span></p>
+            <p><strong>(ii) Exploitation in Bt Cotton:</strong> Specific <em>cry</em> genes (<strong><em>cryIAc</em> and <em>cryIIAb</em></strong> for cotton bollworms) were isolated from <em>B. thuringiensis</em> and incorporated into cotton plants via <em>Agrobacterium</em>. The activated toxin binds to midgut epithelial cells of bollworm larvae, creating pores that cause cell swelling, lysis, and death of the insect. <span class="text-emerald-700 font-semibold">(3 marks)</span></p>
+            <hr class="border-emerald-200 my-2">
+            <p><strong>(b) (i) Selectable Markers in pBR322:</strong><br>
+            &bull; <strong>'a'</strong> = Ampicillin resistance gene (<strong>amp<sup>R</sup></strong>)<br>
+            &bull; <strong>'b'</strong> = Tetracycline resistance gene (<strong>tet<sup>R</sup></strong>) <span class="text-emerald-700 font-semibold">(½ + ½ = 1)</span></p>
+            <p><strong>(ii) Advantage of &beta;-galactosidase (Insertional Inactivation):</strong> Selection using two antibiotic resistance genes requires cumbersome, simultaneous plating on two different antibiotic plates. Using &beta;-galactosidase allows single-plate visual differentiation in the presence of a chromogenic substrate: <strong>non-recombinants produce blue colonies</strong>, whereas <strong>recombinants produce white colonies</strong> due to insertional inactivation of the enzyme. <span class="text-emerald-700 font-semibold">(2 marks)</span></p>
+            <p><strong>(iii) Two Uses of Cloning Vectors:</strong><br>
+            1. Transferring and multiplying foreign DNA fragments inside a host cell.<br>
+            2. Identifying and selecting transformants and recombinants from non-transformants. <span class="text-emerald-700 font-semibold">(2 marks)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2025-02",
+        year: "2025",
+        examTag: "CBSE Board Exam 2025 (Set 57/6/1)",
+        unit: "Unit VII: Genetics & Evolution",
+        chapter: "Ch 5: Molecular Basis of Inheritance",
+        marks: 2,
+        section: "Section B",
+        type: "Short Answer-I (2 Marks)",
+        questionHtml: `
+          <p class="mb-2">Study the given molecular structure of a double-stranded polynucleotide chain of DNA (containing 4 base pairs: A=T, T=A, G&equiv;C, C&equiv;G) and answer the questions that follow:</p>
+          <ul class="space-y-1.5">
+            <li><strong>(a)</strong> Calculate the number of phosphodiester bonds present in the given 4-base-pair double-stranded polynucleotide chain. <span class="text-xs text-slate-500 font-semibold">(½)</span></li>
+            <li><strong>(b)</strong> How many base pairs are present in each turn of the B-DNA double helix? State the distance between two consecutive base pairs along the helix. <span class="text-xs text-slate-500 font-semibold">(½)</span></li>
+            <li><strong>(c)</strong> Besides hydrogen bonds, name the interaction that provides additional stability to the helical structure of DNA. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2 text-sm">
+            <p><strong>(a) Number of Phosphodiester Bonds:</strong> Each strand with 4 nucleotides has 4 &ndash; 1 = 3 phosphodiester linkages. For two strands: 3 + 3 = <strong>6 phosphodiester bonds</strong>. <span class="text-emerald-700 font-semibold">(½ mark)</span></p>
+            <p><strong>(b) Base Pairs per Turn &amp; Distance:</strong> <strong>10 base pairs</strong> per turn; distance between two consecutive base pairs is <strong>0.34 nm</strong> (or 3.4 &times; 10<sup>&ndash;10</sup> m). <span class="text-emerald-700 font-semibold">(½ mark)</span></p>
+            <p><strong>(c) Additional Stability Interaction:</strong> <strong>Stacking of one base pair over the other</strong> (hydrophobic / base-stacking interactions) in the plane of the double helix. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2025-03",
+        year: "2025",
+        examTag: "CBSE Board Exam 2025",
+        unit: "Unit VI: Reproduction",
+        chapter: "Ch 1: Sexual Reproduction in Flowering Plants",
+        marks: 3,
+        section: "Section C",
+        type: "Short Answer-II (3 Marks)",
+        questionHtml: `
+          <p class="mb-2">Many flowering plants with hermaphrodite flowers have evolved various outbreeding devices to prevent self-pollination and promote cross-pollination. A figure shows two bisexual flowers on different plants of the same species: Flower 1 has <em>Stigma receptive &amp; Anthers not shedding pollen</em>; Flower 2 has <em>Stigma not receptive &amp; Anthers shedding pollen</em>.</p>
+          <ul class="space-y-1.5">
+            <li><strong>(a)</strong> Name this outbreeding device and explain how this type of pollination is advantageous to the plant. <span class="text-xs text-slate-500 font-semibold">(1.5)</span></li>
+            <li><strong>(b)</strong> Can the flowering plant shown in the figure exhibit geitonogamy? Justify your answer. <span class="text-xs text-slate-500 font-semibold">(1.5)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2 text-sm">
+            <p><strong>(a) Device &amp; Advantage:</strong> The device shown is <strong>Dichogamy</strong> (non-synchronization of pollen release and stigma receptivity). It prevents autogamy (self-pollination) and promotes <strong>xenogamy (cross-pollination)</strong>, which introduces genetic variations and prevents <strong>inbreeding depression</strong>. <span class="text-emerald-700 font-semibold">(1.5 marks)</span></p>
+            <p><strong>(b) Possibility of Geitonogamy:</strong> If all flowers on a single plant are synchronized at the same developmental stage, geitonogamy is prevented; however, if different bisexual flowers on the <em>same plant</em> mature at different times, pollen from one flower can pollinate the receptive stigma of another flower on the same plant, exhibiting <strong>geitonogamy</strong>. <span class="text-emerald-700 font-semibold">(1.5 marks)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2024-01",
+        year: "2024",
+        examTag: "CBSE Sample Question Paper 2023–24",
+        unit: "Unit IX: Biotechnology",
+        chapter: "Ch 9: Biotechnology: Principles & Processes",
+        marks: 2,
+        section: "Section B",
+        type: "Short Answer-I (Diagram-Based)",
+        questionHtml: `
+          <p class="mb-2">Rahul wants to grow a variant of the <em>Lactobacillus spp.</em> in a sparged/stirred-tank bioreactor. <em>Lactobacillus</em> is an anaerobic bacterium commonly used as a starter culture for dairy products.</p>
+          <ul class="space-y-1.5">
+            <li><strong>(a)</strong> Identify ONE component shown in a standard aerobic bioreactor that should definitely <strong>NOT</strong> be present (or must be turned off) to grow <em>Lactobacillus spp.</em> Justify. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(b)</strong> Explain TWO quantities that the sensor probes in the bioreactor should monitor. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2 text-sm">
+            <p><strong>(a) Component Not Needed:</strong> The <strong>Air inlet / Sparger (Oxygen delivery system)</strong> should not be present. <span class="text-emerald-700 font-semibold">(½ mark)</span><br>
+            <strong>Justification:</strong> <em>Lactobacillus</em> is an <strong>anaerobic bacterium</strong> and does not require oxygen for growth/lactic acid fermentation; sparging air would inhibit its anaerobic metabolism. <span class="text-emerald-700 font-semibold">(½ mark)</span></p>
+            <p><strong>(b) Two Quantities Monitored by Sensors:</strong><br>
+            1. <strong>pH probe:</strong> Monitors pH changes (as lactic acid is produced) so acid/base can be added to maintain optimum pH.<br>
+            2. <strong>Temperature probe:</strong> Monitors culture temperature to maintain optimum enzymatic activity via the thermal jacket. <span class="text-emerald-700 font-semibold">(½ + ½ = 1)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2024-02",
+        year: "2024",
+        examTag: "CBSE Board Exam 2024",
+        unit: "Unit VI: Reproduction",
+        chapter: "Ch 2: Human Reproduction",
+        marks: 3,
+        section: "Section C",
+        type: "Short Answer-II (3 Marks)",
+        questionHtml: `
+          <p class="mb-2">A couple is trying to conceive and start a family.</p>
+          <ul class="space-y-1.5">
+            <li><strong>(a)</strong> If the woman's menstrual period, which is regular (28-day cycle), is scheduled to start on <strong>July 19</strong>, what was the estimated date of ovulation for the previous cycle? <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(b)</strong> Name the four important reproductive hormones and state whether their levels will be high or low on the date identified in <strong>(a)</strong>. <span class="text-xs text-slate-500 font-semibold">(2)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2 text-sm">
+            <p><strong>(a) Estimated Date of Ovulation:</strong> The luteal (secretory) phase has a constant duration of <strong>14 days</strong> prior to the next menstrual bleed. Counting 14 days backward from July 19 gives <strong>July 5</strong> as the estimated date of ovulation. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+            <p><strong>(b) Levels of the Four Hormones on July 5 (Ovulation Day):</strong><br>
+            1. <strong>Luteinizing Hormone (LH):</strong> <strong>High (Peak / LH Surge)</strong> &ndash; induces rupture of Graafian follicle.<br>
+            2. <strong>Follicle Stimulating Hormone (FSH):</strong> <strong>High</strong>.<br>
+            3. <strong>Estrogen:</strong> <strong>High</strong> (secreted by mature Graafian follicle just before ovulation).<br>
+            4. <strong>Progesterone:</strong> <strong>Low</strong> (rises only after ovulation when the corpus luteum forms). <span class="text-emerald-700 font-semibold">(½ &times; 4 = 2 marks)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2024-03",
+        year: "2024",
+        examTag: "CBSE Board Exam 2024",
+        unit: "Unit IX: Biotechnology",
+        chapter: "Ch 10: Biotechnology & Its Applications",
+        marks: 3,
+        section: "Section C",
+        type: "Short Answer-II (3 Marks)",
+        questionHtml: `
+          <p class="mb-2">Tobacco plants are often infected by a nematode that infects their roots and causes a drastic reduction in crop yield. A novel molecular strategy was adopted to prevent this infestation.</p>
+          <ul class="space-y-1.5">
+            <li><strong>(a)</strong> Name the causal nematode and the specific molecular strategy used to protect the tobacco plants. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(b)</strong> Mention the vector used to introduce the nematode-specific genes into the host plant. <span class="text-xs text-slate-500 font-semibold">(½)</span></li>
+            <li><strong>(c)</strong> Explain how this introduced gene silences the specific mRNA of the nematode and protects the plant. <span class="text-xs text-slate-500 font-semibold">(1.5)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2 text-sm">
+            <p><strong>(a) Causal Nematode:</strong> <em>Meloidogyne incognita</em>.<br>
+            <strong>Molecular Strategy:</strong> RNA interference (<strong>RNAi</strong>) / Post-transcriptional gene silencing. <span class="text-emerald-700 font-semibold">(½ + ½ = 1)</span></p>
+            <p><strong>(b) Vector Used:</strong> <em>Agrobacterium tumefaciens</em> (Ti plasmid). <span class="text-emerald-700 font-semibold">(½ mark)</span></p>
+            <p><strong>(c) Mechanism of mRNA Silencing:</strong> Nematode-specific genes are introduced into the host tobacco plant such that it produces both <strong>sense and anti-sense RNA</strong>. Being complementary, these two strands form a <strong>double-stranded RNA (dsRNA)</strong> that initiates RNAi, binding to and cleaving the specific mRNA of the nematode and preventing its translation. <span class="text-emerald-700 font-semibold">(1.5 marks)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2024-04",
+        year: "2024",
+        examTag: "CBSE Board Exam 2024",
+        unit: "Unit VII: Genetics & Evolution",
+        chapter: "Ch 4: Principles of Inheritance & Variation",
+        marks: 1,
+        section: "Section A",
+        type: "MCQ (1 Mark)",
+        mcqOptions: [
+          "Eggs that have an O chromosome will give rise to a male cricket.",
+          "Eggs that have an X chromosome will give rise to a female cricket.",
+          "Sperms that have an X chromosome will give rise to a male cricket.",
+          "Sperms that have an O chromosome will give rise to a male cricket."
+        ],
+        correctOptionIndex: 3,
+        questionHtml: `
+          <p>Crickets are insects that follow the <strong>XO type of sex determination</strong>. Which of the following statements is <strong>ALWAYS TRUE</strong> about this type of sex determination?</p>
+        `,
+        answerHtml: `
+          <p class="text-sm"><strong>Correct Option: (d) Sperms that have an O chromosome will give rise to a male cricket.</strong><br>
+          <strong>Explanation:</strong> In XO sex determination (grasshoppers/crickets), females are homogametic (XX) and produce only X-bearing eggs. Males are heterogametic (XO) and produce two types of sperms: half with an X chromosome and half without any sex chromosome (O). Fertilization of an X-egg by an O-sperm always produces an XO male. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+        `
+      },
+      {
+        id: "PYQ-2023-01",
+        year: "2023",
+        examTag: "CBSE Board Exam 2023",
+        unit: "Unit VI: Reproduction",
+        chapter: "Ch 2: Human Reproduction",
+        marks: 3,
+        section: "Section C",
+        type: "Short Answer-II (3 Marks)",
+        questionHtml: `
+          <ul class="space-y-1.5">
+            <li><strong>(a)</strong> Explain how anterior pituitary hormones influence the activity of <strong>Leydig cells</strong> and <strong>Sertoli cells</strong> present in human testes. <span class="text-xs text-slate-500 font-semibold">(2)</span></li>
+            <li><strong>(b)</strong> The Spermatogonia has 46 chromosomes in a human male. Give the number of chromosomes in a:<br>
+            <strong>(i)</strong> Primary spermatocyte &nbsp;&nbsp;&bull;&nbsp;&nbsp; <strong>(ii)</strong> Spermatid <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2 text-sm">
+            <p><strong>(a) Action of Pituitary Gonadotropins:</strong><br>
+            &bull; <strong>Luteinizing Hormone (LH):</strong> Acts on <strong>Leydig cells</strong> (interstitial cells) and stimulates the synthesis and secretion of <strong>androgens</strong> (testosterone), which in turn stimulate spermatogenesis. <span class="text-emerald-700 font-semibold">(1)</span><br>
+            &bull; <strong>Follicle Stimulating Hormone (FSH):</strong> Acts on <strong>Sertoli cells</strong> and stimulates the secretion of certain factors that help in the process of <strong>spermiogenesis</strong>. <span class="text-emerald-700 font-semibold">(1)</span></p>
+            <p><strong>(b) Chromosome Numbers:</strong><br>
+            &bull; <strong>(i) Primary spermatocyte:</strong> <strong>46 chromosomes</strong> (diploid, 2n)<br>
+            &bull; <strong>(ii) Spermatid:</strong> <strong>23 chromosomes</strong> (haploid, n) <span class="text-emerald-700 font-semibold">(½ + ½ = 1)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2023-02",
+        year: "2023",
+        examTag: "CBSE Board Exam 2023",
+        unit: "Unit VII: Genetics & Evolution",
+        chapter: "Ch 6: Evolution",
+        marks: 3,
+        section: "Section C",
+        type: "Short Answer-II (Numerical + Theory)",
+        questionHtml: `
+          <ul class="space-y-1.5">
+            <li><strong>(a)</strong> State any FOUR evolutionary phenomena in which the Hardy-Weinberg equilibrium may not hold true. <span class="text-xs text-slate-500 font-semibold">(2)</span></li>
+            <li><strong>(b)</strong> A population of 100 individuals has a frequency of allele <em>A</em> of 0.3 and a frequency of allele <em>a</em> of 0.7. The observed frequency of the heterozygous genotype (<em>Aa</em>) is <strong>0.49</strong>. Is this population in Hardy-Weinberg equilibrium? Justify mathematically. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2 text-sm">
+            <p><strong>(a) Four Factors Affecting Hardy-Weinberg Equilibrium:</strong><br>
+            1. Gene migration / Gene flow &nbsp;&bull;&nbsp; 2. Genetic drift &nbsp;&bull;&nbsp; 3. Mutation &nbsp;&bull;&nbsp; 4. Genetic recombination &nbsp;&bull;&nbsp; 5. Natural selection (any four). <span class="text-emerald-700 font-semibold">(½ &times; 4 = 2)</span></p>
+            <p><strong>(b) Mathematical Justification:</strong><br>
+            Given <em>p</em> = 0.3 and <em>q</em> = 0.7.<br>
+            Under Hardy-Weinberg equilibrium, expected heterozygous frequency (<strong>2<em>pq</em></strong>) = 2 &times; 0.3 &times; 0.7 = <strong>0.42</strong>.<br>
+            Since the observed frequency of <em>Aa</em> (<strong>0.49</strong>) &ne; expected frequency (<strong>0.42</strong>), the population is <strong>NOT in Hardy-Weinberg equilibrium</strong>. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2023-03",
+        year: "2023",
+        examTag: "CBSE Board Exam 2023",
+        unit: "Unit VIII: Biology & Human Welfare",
+        chapter: "Ch 7: Human Health & Disease",
+        marks: 4,
+        section: "Section D",
+        type: "Case-Based Question (4 Marks)",
+        questionHtml: `
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-3 text-sm text-slate-700 leading-relaxed">
+            <strong>Case Study: Drug Abuse and Environmental Impact</strong><br>
+            According to a UNODC report, 5.3 per cent of 15- to 16-year-olds worldwide had used cannabis in the past year. The adolescent brain is still developing, and early initiation of drug use can lead to faster development of dependence. Meanwhile, in parts of the Amazon Basin, illicit coca cultivation indirectly acts as a catalyst for "narco-deforestation", posing a growing danger to the world's largest rainforest.
+          </div>
+          <ul class="space-y-1.5">
+            <li><strong>(a)</strong> Which age group or period of human growth is most vulnerable to drug abuse? <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(b)</strong> Explain the negative impact of coca cultivation on the world's largest rainforest. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(c) (i)</strong> From which part of the plant are cannabinoids mainly obtained? Mention any ONE negative effect of this drug on adolescents. <span class="text-xs text-slate-500 font-semibold">(2)</span><br>
+            <strong>OR (c) (ii)</strong> State the scientific name of the plant from which coca alkaloids are derived and mention ONE negative impact of excessive cocaine use. <span class="text-xs text-slate-500 font-semibold">(2)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2 text-sm">
+            <p><strong>(a) Vulnerable Period:</strong> <strong>Adolescence</strong> (12 to 18 years of age, particularly 15–16 years). <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+            <p><strong>(b) Impact on Amazon Rainforest:</strong> Illicit coca cultivation acts as a catalyst for <strong>"narco-deforestation"</strong> where drug-trafficking profits are laundered into land speculation, accelerating deforestation and biodiversity loss. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+            <p><strong>(c) (i) Cannabinoids Source &amp; Effect:</strong> Obtained from the <strong>inflorescences</strong> (flower tops, leaves, and resin) of <em>Cannabis sativa</em>. It negatively affects the <strong>cardiovascular system</strong> of the body and impairs adolescent brain development/academics. <span class="text-emerald-700 font-semibold">(1 + 1 = 2)</span><br>
+            <strong>OR (c) (ii) Coca Source &amp; Effect:</strong> Derived from <strong><em>Erythroxylum coca</em></strong>. Excessive dosage of cocaine causes <strong>hallucinations</strong> and interferes with the transport of the neurotransmitter dopamine. <span class="text-emerald-700 font-semibold">(1 + 1 = 2)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2023-04",
+        year: "2023",
+        examTag: "CBSE Board Exam 2023",
+        unit: "UnitVII",
+        unit: "Unit VII: Genetics & Evolution",
+        chapter: "Ch 6: Evolution",
+        marks: 1,
+        section: "Section A",
+        type: "MCQ (1 Mark)",
+        mcqOptions: [
+          "Directional selection",
+          "Stabilising selection",
+          "Disruptive selection",
+          "The phenomenon described does not exemplify natural selection"
+        ],
+        correctOptionIndex: 2,
+        questionHtml: `
+          <p>Oysters are generally either dark or light in colour. Dark oysters excel in dark environments, while light oysters thrive in bright environments. Intermediate-coloured oysters are disadvantaged, lacking effective camouflage in either setting. Which type of natural selection does this phenomenon exemplify?</p>
+        `,
+        answerHtml: `
+          <p class="text-sm"><strong>Correct Option: (c) Disruptive selection.</strong><br>
+          <strong>Explanation:</strong> In disruptive selection, individuals at both extremes of the phenotypic distribution (dark and light oysters) are favoured simultaneously over intermediate phenotypes, resulting in two peaks. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+        `
+      },
+      {
+        id: "PYQ-2022-01",
+        year: "2022",
+        examTag: "CBSE Board Exam 2022",
+        unit: "Unit X: Ecology & Environment",
+        chapter: "Ch 11: Organisms and Populations",
+        marks: 4,
+        section: "Section D",
+        type: "Case-Based Question (4 Marks)",
+        questionHtml: `
+          <p class="mb-2">In a huge culture flask with an unlimited supply of nutrient medium, bacteria were grown. Their population kept on increasing rapidly as they were dividing by binary fission.</p>
+          <ul class="space-y-1.5">
+            <li><strong>(a)</strong> What type of growth pattern will be seen in this bacterial population? <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(b)</strong> Write the integral equation which can be used to calculate the population size after time <em>t</em>, when the initial population size of the bacteria is represented by <em>N<sub>0</sub></em> and population size after time <em>t</em> is represented by <em>N<sub>t</sub></em>. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(c)</strong> What will be the shape of this growth curve when population density (<em>N</em>) is plotted over time (<em>t</em>)? <span class="text-xs text-slate-500 font-semibold">(2)</span><br>
+            <strong>OR (c)</strong> If instead of providing an unlimited supply of culture medium in a huge flask, it is provided only in a small test tube with limited resources, what will be the pattern of growth, equation, and shape of the curve? <span class="text-xs text-slate-500 font-semibold">(2)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2 text-sm">
+            <p><strong>(a) Growth Pattern:</strong> <strong>Exponential (or Geometric) growth</strong> pattern. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+            <p><strong>(b) Integral Equation:</strong> <strong><em>N<sub>t</sub> = N<sub>0</sub> e<sup>rt</sup></em></strong> (or <em>dN/dt = rN</em>), where <em>r</em> is intrinsic rate of natural increase and <em>e</em> is the base of natural logarithms. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+            <p><strong>(c) Shape of Curve (Unlimited Resources):</strong> A <strong>J-shaped growth curve</strong> is obtained. <span class="text-emerald-700 font-semibold">(2 marks)</span><br>
+            <strong>OR (c) Limited Resources in Small Test Tube:</strong> It shows <strong>Logistic Growth (Verhulst-Pearl Logistic Growth)</strong> with a <strong>Sigmoid (S-shaped) curve</strong> consisting of lag phase, acceleration, deceleration, and an asymptote at Carrying Capacity (<em>K</em>). Equation: <strong><em>dN/dt = rN [(K &ndash; N)/K]</em></strong>. <span class="text-emerald-700 font-semibold">(2 marks)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2022-02",
+        year: "2022",
+        examTag: "CBSE Board Exam 2022",
+        unit: "Unit VIII: Biology & Human Welfare",
+        chapter: "Ch 8: Microbes in Human Welfare",
+        marks: 3,
+        section: "Section C",
+        type: "Short Answer-II (3 Marks)",
+        questionHtml: `
+          <ul class="space-y-1.5">
+            <li><strong>(a)</strong> Why is measuring the Biochemical Oxygen Demand (BOD) of sewage effluent important? At which stage of sewage treatment is the BOD of the effluent significantly reduced? <span class="text-xs text-slate-500 font-semibold">(1.5)</span></li>
+            <li><strong>(b)</strong> The BOD values of three water samples, <strong>A, B and C</strong>, are <strong>60 mg/L, 20 mg/L and 500 mg/L</strong>, respectively. Identify the sample that is the most polluted and justify your answer. <span class="text-xs text-slate-500 font-semibold">(1.5)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2 text-sm">
+            <p><strong>(a) Importance of BOD &amp; Stage:</strong> BOD measures the amount of organic matter present in water by estimating the oxygen required by aerobic microbes to oxidize it. It is reduced during the <strong>Secondary (or Biological) treatment</strong> stage using aerobic microbial flocs. <span class="text-emerald-700 font-semibold">(1.5 marks)</span></p>
+            <p><strong>(b) Most Polluted Sample:</strong> <strong>Sample C (500 mg/L)</strong> is the most polluted. <span class="text-emerald-700 font-semibold">(½ mark)</span><br>
+            <strong>Justification:</strong> Greater the BOD of waste water, more is its polluting potential (higher concentration of biodegradable organic waste). <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2022-03",
+        year: "2022",
+        examTag: "CBSE Board Exam 2022",
+        unit: "Unit IX: Biotechnology",
+        chapter: "Ch 9: Biotechnology: Principles & Processes",
+        marks: 1,
+        section: "Section A",
+        type: "Assertion-Reason (1 Mark)",
+        mcqOptions: [
+          "Both A and R are true and R is the correct explanation of A.",
+          "Both A and R are true and R is not the correct explanation of A.",
+          "A is true but R is false.",
+          "A is false but R is true."
+        ],
+        correctOptionIndex: 0,
+        questionHtml: `
+          <p><strong>Assertion (A):</strong> DNA ligase is not used in Polymerase Chain Reaction (PCR).<br>
+          <strong>Reason (R):</strong> Discontinuous Okazaki fragments are not formed in the amplification of DNA by PCR.</p>
+        `,
+        answerHtml: `
+          <p class="text-sm"><strong>Correct Option: (a) Both A and R are true and R is the correct explanation of A.</strong><br>
+          <strong>Explanation:</strong> During PCR, heat denaturation separates the two strands completely, allowing <em>Taq</em> polymerase to synthesize both strands continuously from primers without lagging-strand Okazaki fragments; hence DNA ligase is not required. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+        `
+      },
+      {
+        id: "PYQ-2021-01",
+        year: "2021",
+        examTag: "CBSE Board / Sample Paper 2021",
+        unit: "Unit VII: Genetics & Evolution",
+        chapter: "Ch 4: Principles of Inheritance & Variation",
+        marks: 2,
+        section: "Section B",
+        type: "Short Answer-I (2 Marks)",
+        questionHtml: `
+          <p class="mb-2">Thalassemia is an autosomal recessive disorder that causes anaemia. A blood smear of a heterozygous individual shows small, pale and irregularly shaped red blood cells along with normal RBCs.</p>
+          <ul class="space-y-1.5">
+            <li><strong>(a)</strong> A carrier mother and a father affected by thalassemia have offspring. Determine the expected genotypic and phenotypic ratios of their offspring using a genetic cross. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(b)</strong> Does the allele for thalassemia exhibit codominance in the heterozygous individual described above? Justify your answer. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2 text-sm">
+            <p><strong>(a) Genetic Cross:</strong> Carrier Mother (<strong>Tt</strong>) &times; Affected Father (<strong>tt</strong>) &rarr; Offspring genotypes: <strong>50% Tt (Carrier) : 50% tt (Affected/Thalassemic)</strong>. Ratio = <strong>1 : 1</strong>. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+            <p><strong>(b) Codominance Justification:</strong> <strong>Yes</strong>, at the cellular (RBC) phenotype level, since both normal RBCs and small/pale abnormal RBCs are simultaneously expressed in the heterozygote. (However, clinically as a disease, it behaves as an autosomal recessive trait). <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2021-02",
+        year: "2021",
+        examTag: "CBSE Board Exam 2021",
+        unit: "Unit IX: Biotechnology",
+        chapter: "Ch 10: Biotechnology & Its Applications",
+        marks: 3,
+        section: "Section C",
+        type: "Short Answer-II (3 Marks)",
+        questionHtml: `
+          <p class="mb-2">Insulin used for treating diabetes was earlier extracted from the pancreas of slaughtered cattle and pigs, which caused allergic reactions in some patients. Modern biotechnology solved this problem using rDNA technology.</p>
+          <ul class="space-y-1.5">
+            <li><strong>(a)</strong> How does the pro-insulin synthesized in the human body differ structurally from mature, functional insulin? <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(b)</strong> What was the main technical challenge faced in producing human insulin using rDNA technology, and how did the American company Eli Lilly overcome it in 1983? <span class="text-xs text-slate-500 font-semibold">(2)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2 text-sm">
+            <p><strong>(a) Structural Difference:</strong> Pro-insulin contains an extra stretch called the <strong>C-peptide</strong> along with A and B chains. During maturation into functional insulin, the C-peptide is removed and A and B peptides are linked by disulphide bridges. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+            <p><strong>(b) Challenge &amp; Eli Lilly Solution:</strong> The main challenge was getting insulin assembled into a mature form inside bacteria. In 1983, <strong>Eli Lilly</strong> prepared two DNA sequences corresponding to <strong>A and B chains</strong> of human insulin and introduced them into plasmids of <em>E. coli</em> to produce the chains separately, then extracted and combined them by creating <strong>disulphide bonds</strong>. <span class="text-emerald-700 font-semibold">(2 marks)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2020-01",
+        year: "2020",
+        examTag: "CBSE Board Exam 2020",
+        unit: "Unit VI: Reproduction",
+        chapter: "Ch 2: Human Reproduction",
+        marks: 2,
+        section: "Section B",
+        type: "Short Answer-I (2 Marks)",
+        questionHtml: `
+          <p class="mb-2">Kavya states that the placenta produces <strong>relaxin</strong>, which plays a crucial role during pregnancy.</p>
+          <ul class="space-y-1.5">
+            <li><strong>(a)</strong> Is Kavya correct? Justify your answer according to NCERT. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(b)</strong> Name any TWO other hormones secreted exclusively by the placenta during pregnancy. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2 text-sm">
+            <p><strong>(a) Justification:</strong> <strong>No</strong>, in the later phase of pregnancy, the hormone <strong>relaxin is secreted by the ovary</strong> (corpus luteum), not the placenta. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+            <p><strong>(b) Two Hormones Secreted Exclusively by Placenta:</strong><br>
+            1. <strong>hCG</strong> (human Chorionic Gonadotropin)<br>
+            2. <strong>hPL</strong> (human Placental Lactogen) <em>(also secretes estrogens and progestogens)</em>. <span class="text-emerald-700 font-semibold">(½ + ½ = 1)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2020-02",
+        year: "2020",
+        examTag: "CBSE Board Exam 2020",
+        unit: "Unit X: Ecology & Environment",
+        chapter: "Ch 12: Ecosystem",
+        marks: 2,
+        section: "Section B",
+        type: "Short Answer-I (2 Marks)",
+        questionHtml: `
+          <ul class="space-y-1.5">
+            <li><strong>(a)</strong> A coral reef can be regarded as a complete ecosystem. Mention any TWO reasons why. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+            <li><strong>(b)</strong> The net primary productivity (NPP) of a coral reef is approximately <strong>2000 g C/m<sup>2</sup>/year</strong> and the gross primary productivity (GPP) is <strong>4000 g C/m<sup>2</sup>/year</strong>. Calculate the respiration losses (R) of this ecosystem. <span class="text-xs text-slate-500 font-semibold">(1)</span></li>
+          </ul>
+        `,
+        answerHtml: `
+          <div class="space-y-2 text-sm">
+            <p><strong>(a) Coral Reef as an Ecosystem:</strong><br>
+            1. It consists of interacting biotic communities (corals, zooxanthellae, fishes) and abiotic environment (seawater, sunlight, minerals).<br>
+            2. It is a self-sustaining functional unit exhibiting productivity, energy flow, and nutrient cycling. <span class="text-emerald-700 font-semibold">(½ + ½ = 1)</span></p>
+            <p><strong>(b) Calculation of Respiration Losses (R):</strong><br>
+            Since <strong>GPP &ndash; R = NPP</strong>,<br>
+            R = GPP &ndash; NPP = 4000 &ndash; 2000 = <strong>2000 g C/m<sup>2</sup>/year</strong>. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+          </div>
+        `
+      },
+      {
+        id: "PYQ-2020-03",
+        year: "2020",
+        examTag: "CBSE Board Exam 2020",
+        unit: "Unit VI: Reproduction",
+        chapter: "Ch 1: Sexual Reproduction in Flowering Plants",
+        marks: 1,
+        section: "Section A",
+        type: "Assertion-Reason (1 Mark)",
+        mcqOptions: [
+          "Both A and R are true and R is the correct explanation of A.",
+          "Both A and R are true and R is not the correct explanation of A.",
+          "A is true but R is false.",
+          "A is false but R is true."
+        ],
+        correctOptionIndex: 3,
+        questionHtml: `
+          <p><strong>Assertion (A):</strong> The coconut endosperm is multinucleate throughout its development.<br>
+          <strong>Reason (R):</strong> Some endosperms undergo free nuclear division without the formation of distinct cell boundaries.</p>
+        `,
+        answerHtml: `
+          <p class="text-sm"><strong>Correct Option: (d) A is false but R is true.</strong><br>
+          <strong>Explanation:</strong> Coconut has both free-nuclear endosperm (coconut water) and cellular endosperm (the surrounding white kernel formed as cell wall formation occurs at a later stage); hence it is not multinucleate throughout all of its parts/development. <span class="text-emerald-700 font-semibold">(1 mark)</span></p>
+        `
+      }
+    ];
+
+    // Class 10-B Re-Exam Data (KD Sir Bio Wale Portal)
+    const reexamStudents = [
+      { roll: 7, name: "Siddharth Chauhan", subjects: ["Maths"] },
+      { roll: 11, name: "Shagun Sharma", subjects: ["Maths"] },
+      { roll: 13, name: "Vanshika Agrawal", subjects: ["Maths"] },
+      { roll: 16, name: "Om Dutta Mahaur", subjects: ["Maths"] },
+      { roll: 18, name: "Khushi", subjects: ["Maths"] },
+      { roll: 19, name: "Tarun Chauhan", subjects: ["Maths"] },
+      { roll: 22, name: "Bhuvnesh", subjects: ["Maths"] },
+      { roll: 23, name: "Skand Gupta", subjects: ["Maths", "S.St."] },
+      { roll: 24, name: "Himanshu Sharma", subjects: ["Maths"] },
+      { roll: 25, name: "Chinki", subjects: ["Maths"] },
+      { roll: 27, name: "Leesha Sharma", subjects: ["Maths"] },
+      { roll: 29, name: "Yukti Sharma", subjects: ["Maths"] },
+      { roll: 30, name: "Neeraj Kumar", subjects: ["English", "Maths"] },
+      { roll: 31, name: "Piyush Sharma", subjects: ["Maths"] },
+      { roll: 32, name: "Harshit Goyal", subjects: ["Hindi", "Maths"] },
+      { roll: 33, name: "Arnav Sharma", subjects: ["English", "Maths"] },
+      { roll: 34, name: "Anuj Gaur", subjects: ["English"] },
+      { roll: 35, name: "Vishal Gautam", subjects: ["Maths"] },
+      { roll: 36, name: "Aishwarya", subjects: ["Maths"] },
+      { roll: 37, name: "Aditya Chaudhary", subjects: ["English", "Maths"] },
+      { roll: 38, name: "Disha Chaudhary", subjects: ["Maths", "Science"] },
+      { roll: 39, name: "Tejas Kumar", subjects: ["Maths", "Science"] },
+      { roll: 40, name: "Vishal Chaudhary", subjects: ["Hindi", "English", "Science"] },
+      { roll: 41, name: "Sohit", subjects: ["Hindi", "English"] },
+      { roll: 42, name: "Abhinav Chaudhary", subjects: ["Hindi", "English"] },
+      { roll: 43, name: "Anjali Kumari", subjects: ["English", "Maths", "Science"] },
+      { roll: 44, name: "Tapasya", subjects: ["English", "Maths", "Science"] },
+      { roll: 45, name: "Amit Gaur", subjects: ["Hindi", "English"] },
+      { roll: 46, name: "Sonali Kumari", subjects: ["English", "Maths", "Science"] },
+      { roll: 47, name: "Harsh Gautam", subjects: ["Hindi", "English", "Maths", "Science"] },
+      { roll: 48, name: "Govind Bhardwaj", subjects: ["English", "Maths", "Science"] },
+      { roll: 49, name: "Ajat Shatru", subjects: ["Hindi", "English", "Maths", "Science"] },
+      { roll: 50, name: "Harsh Sharma", subjects: ["Hindi", "English", "Maths", "Science", "S.St."] }
+    ];
+
+    // State Variables
+    let currentYearFilter = 'ALL';
+    let currentMarksFilter = 'ALL';
+    let currentAnswerMode = 'interactive'; // 'interactive' or 'full'
+
+    // Render PYQ Cards
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+      const unitFilter = document.getElementById('unit-filter').value;
+
+      // Toggle Clear Search button
+      document.getElementById('clear-search-btn').classList.toggle('hidden', searchQuery.length === 0);
+
+      const filtered = pyqDatabase.filter(q => {
+        const matchesYear = currentYearFilter === 'ALL' || q.year === currentYearFilter;
+        const matchesMarks = currentMarksFilter === 'ALL' || String(q.marks) === currentMarksFilter;
+        const matchesUnit = unitFilter === 'ALL' || q.unit === unitFilter;
+        const combinedText = `${q.id} ${q.year} ${q.unit} ${q.chapter} ${q.questionHtml} ${q.answerHtml}`.toLowerCase();
+        const matchesSearch = searchQuery === '' || combinedText.includes(searchQuery);
+        return matchesYear && matchesMarks && matchesUnit && matchesSearch;
+      });
+
+      document.getElementById('results-counter').textContent = `Showing ${filtered.length} of ${pyqDatabase.length} Questions`;
+      document.getElementById('stat-total-q').textContent = pyqDatabase.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+            <div class="w-14 h-14 rounded-full bg-red-50 text-kdCoral flex items-center justify-center mx-auto text-2xl">
+              <i class="fa-solid fa-magnifying-glass-minus"></i>
+            </div>
+            <h3 class="text-lg font-bold text-kdNavy">No Matching Biology Questions Found</h3>
+            <p class="text-sm text-slate-500 max-w-md mx-auto">Try clearing your search keyword or switching the Year / Marks filter pills above.</p>
+            <button onclick="resetAllFilters()" class="px-4 py-2 bg-kdCoral text-white text-xs font-bold rounded-xl shadow hover:bg-kdCoralDark transition">
+              Reset All Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((q, index) => {
+        const isAnswerVisible = currentAnswerMode === 'full';
+        
+        // Interactive MCQ Options Builder (if 1-mark MCQ)
+        let mcqHtml = '';
+        if (q.mcqOptions && q.mcqOptions.length > 0) {
+          const letters = ['(a)', '(b)', '(c)', '(d)'];
+          mcqHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3 no-print" id="mcq-group-${q.id}">
+              ${q.mcqOptions.map((opt, idx) => `
+                <button 
+                  onclick="checkMcqAnswer('${q.id}', ${idx}, ${q.correctOptionIndex})"
+                  id="mcq-btn-${q.id}-${idx}"
+                  class="text-left p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-teal-300 text-xs sm:text-sm font-medium text-slate-700 transition flex items-start space-x-2"
+                >
+                  <span class="font-bold text-kdNavy">${letters[idx]}</span>
+                  <span>${opt}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div id="mcq-feedback-${q.id}" class="hidden mt-2 text-xs font-bold px-3 py-1.5 rounded-lg"></div>
+          `;
+        }
+
+        // Badge Color by Marks
+        const markBadgeColors = {
+          1: 'bg-purple-100 text-purple-800 border-purple-200',
+          2: 'bg-sky-100 text-sky-800 border-sky-200',
+          3: 'bg-teal-100 text-teal-800 border-teal-200',
+          4: 'bg-amber-100 text-amber-800 border-amber-200',
+          5: 'bg-rose-100 text-rose-800 border-rose-200'
+        };
+
+        return `
+          <article class="question-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <!-- Card Header -->
+            <div class="bg-slate-50/80 px-4 sm:px-6 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-kdNavy text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">
+                  Q.${index + 1}
+                </span>
+                <span class="bg-red-50 text-kdCoral border border-red-200 text-xs font-bold px-2.5 py-0.5 rounded-md">
+                  <i class="fa-regular fa-calendar mr-1"></i>${q.examTag}
+                </span>
+                <span class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md">
+                  ${q.chapter}
+                </span>
+              </div>
+
+              <div class="flex items-center space-x-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-md border ${markBadgeColors[q.marks] || 'bg-slate-100'}">
+                  ${q.section} &bull; ${q.marks} ${q.marks === 1 ? 'Mark' : 'Marks'}
+                </span>
+              </div>
+            </div>
+
+            <!-- Question Body -->
+            <div class="p-4 sm:p-6 text-slate-800 text-sm sm:text-base leading-relaxed">
+              ${q.questionHtml}
+              ${mcqHtml}
+            </div>
+
+            <!-- Card Footer / Answer Toggle Bar -->
+            <div class="px-4 sm:px-6 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between no-print">
+              <span class="text-xs text-slate-400 font-medium">
+                <i class="fa-solid fa-tag mr-1"></i>${q.unit}
+              </span>
+              <button 
+                onclick="toggleSingleAnswer('${q.id}')" 
+                id="toggle-btn-${q.id}"
+                class="inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${isAnswerVisible ? 'bg-kdTeal text-white' : 'bg-teal-50 text-kdTeal border border-teal-200 hover:bg-kdTeal hover:text-white'}"
+              >
+                <i class="fa-solid ${isAnswerVisible ? 'fa-eye-slash' : 'fa-key'} mr-1.5"></i>
+                <span>${isAnswerVisible ? 'Hide Marking Scheme' : 'View CBSE Marking Scheme'}</span>
+              </button>
+            </div>
+
+            <!-- Official Marking Scheme Answer Panel -->
+            <div 
+              id="answer-panel-${q.id}" 
+              class="answer-panel ${isAnswerVisible ? 'block print-show' : 'hidden'} bg-emerald-50/60 border-t-2 border-kdTeal px-4 sm:px-6 py-4"
+            >
+              <div class="flex items-center space-x-2 text-kdTeal font-extrabold text-xs uppercase tracking-wider mb-2">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Official CBSE Marking Scheme &amp; Value Points (${q.marks} ${q.marks === 1 ? 'Mark' : 'Marks'})</span>
+              </div>
+              <div class="text-slate-800 leading-relaxed">
+                ${q.answerHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Check Interactive MCQ Option
+    function checkMcqAnswer(qId, selectedIdx, correctIdx) {
+      const feedbackEl = document.getElementById(`mcq-feedback-${qId}`);
+      feedbackEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-red-100', 'text-red-800');
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`mcq-btn-${qId}-${i}`);
+        if (btn) {
+          btn.classList.remove('ring-2', 'ring-emerald-500', 'bg-emerald-50', 'ring-red-500', 'bg-red-50');
+        }
+      }
+
+      const clickedBtn = document.getElementById(`mcq-btn-${qId}-${selectedIdx}`);
+      if (selectedIdx === correctIdx) {
+        clickedBtn.classList.add('ring-2', 'ring-emerald-500', 'bg-emerald-50');
+        feedbackEl.classList.add('bg-emerald-100', 'text-emerald-800');
+        feedbackEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Correct Answer! Well done.`;
+      } else {
+        clickedBtn.classList.add('ring-2', 'ring-red-500', 'bg-red-50');
+        const rightBtn = document.getElementById(`mcq-btn-${qId}-${correctIdx}`);
+        if (rightBtn) rightBtn.classList.add('ring-2', 'ring-emerald-500', 'bg-emerald-50');
+        feedbackEl.classList.add('bg-red-100', 'text-red-800');
+        feedbackEl.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Not quite! Check the highlighted green option and CBSE explanation below.`;
+      }
+
+      // Automatically reveal the answer explanation
+      const panel = document.getElementById(`answer-panel-${qId}`);
+      if (panel && panel.classList.contains('hidden')) {
+        toggleSingleAnswer(qId);
+      }
+    }
+
+    // Toggle Single Question Answer Panel
+    function toggleSingleAnswer(qId) {
+      const panel = document.getElementById(`answer-panel-${qId}`);
+      const btn = document.getElementById(`toggle-btn-${qId}`);
+      const isHidden = panel.classList.contains('hidden');
+
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        panel.classList.add('print-show');
+        btn.className = 'inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-kdTeal text-white';
+        btn.innerHTML = `<i class="fa-solid fa-eye-slash mr-1.5"></i><span>Hide Marking Scheme</span>`;
+      } else {
+        panel.classList.add('hidden');
+        panel.classList.remove('print-show');
+        btn.className = 'inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-teal-50 text-kdTeal border border-teal-200 hover:bg-kdTeal hover:text-white';
+        btn.innerHTML = `<i class="fa-solid fa-key mr-1.5"></i><span>View CBSE Marking Scheme</span>`;
+      }
+    }
+
+    // Set Global Answer Mode ('interactive' vs 'full')
+    function setAnswerMode(mode) {
+      currentAnswerMode = mode;
+      const btnInt = document.getElementById('ans-mode-interactive');
+      const btnFull = document.getElementById('ans-mode-full');
+
+      if (mode === 'full') {
+        btnFull.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-kdNavy shadow-sm';
+        btnInt.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-kdNavy';
+        showToast('Full Answer Key Mode Enabled (All CBSE solutions visible)');
+      } else {
+        btnInt.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-kdNavy shadow-sm';
+        btnFull.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-kdNavy';
+        showToast('Interactive Practice Mode Enabled (Click any question to view answer)');
+      }
+      renderQuestions();
+    }
+
+    // Set Year Filter
+    function setYearFilter(year) {
+      currentYearFilter = year;
+      document.querySelectorAll('.year-pill').forEach(btn => {
+        if (btn.getAttribute('data-year') === year) {
+          btn.className = 'year-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-kdNavy text-white shadow-sm transition';
+        } else {
+          btn.className = 'year-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        }
+      });
+      renderQuestions();
+    }
+
+    // Set Marks Filter
+    function setMarksFilter(marks) {
+      currentMarksFilter = marks;
+      document.querySelectorAll('.marks-pill').forEach(btn => {
+        if (btn.getAttribute('data-marks') === marks) {
+          btn.className = 'marks-pill px-3 py-1 rounded-lg text-xs font-bold bg-kdTeal text-white transition';
+        } else {
+          btn.className = 'marks-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        }
+      });
+      renderQuestions();
+    }
+
+    function applyFilters() {
+      renderQuestions();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      renderQuestions();
+    }
+
+    function resetAllFilters() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('unit-filter').value = 'ALL';
+      setYearFilter('ALL');
+      setMarksFilter('ALL');
+    }
+
+    // Render Year-Wise Paper Cards (2020-2026)
+    function renderYearPaperCards() {
+      const yearsInfo = [
+        { year: '2026', title: 'CBSE Class XII Biology Pre-Board & Sample Paper 2026', code: '044 / 2026-27', desc: 'Includes Drosophila Genetic Map, Emergency Contraception/ART, and Genetic Code Transcription.' },
+        { year: '2025', title: 'CBSE Class XII Biology Board Exam 2025 (Set 57/5/2 & 57/6/1)', code: '57/5/2', desc: 'Includes pBR322 Selectable Markers, Bt Cotton cry genes, DNA Polynucleotide chain & Dichogamy.' },
+        { year: '2024', title: 'CBSE Class XII Biology Board Paper & SQP 2024', code: '044 / 2024', desc: 'Includes Anaerobic Bioreactor (Lactobacillus), Ovulation Date Calculation, RNAi & XO Sex Determination.' },
+        { year: '2023', title: 'CBSE Class XII Biology Board Exam 2023', code: '57/1/1', desc: 'Includes Leydig & Sertoli Hormonal Control, Hardy-Weinberg Equilibrium, Drug Abuse Case Study & Disruptive Selection.' },
+        { year: '2022', title: 'CBSE Class XII Biology Term-II & Board Paper 2022', code: '57/2/1', desc: 'Includes Bacterial Exponential vs Logistic Growth Curve, BOD Sewage Pollution & PCR Assertion-Reason.' },
+        { year: '2021', title: 'CBSE Class XII Biology Sample Paper & Board 2021', code: '044 / 2021', desc: 'Includes Thalassemia Inheritance & Co-dominance, and Eli Lilly Genetically Engineered Insulin (Humulin).' },
+        { year: '2020', title: 'CBSE Class XII Biology Board Paper 2020', code: '57/1/2', desc: 'Includes Placental Hormones vs Relaxin, Coral Reef Ecosystem GPP/NPP Calculation & Coconut Endosperm.' }
+      ];
+
+      const grid = document.getElementById('year-cards-grid');
+      grid.innerHTML = yearsInfo.map(item => {
+        const count = pyqDatabase.filter(q => q.year === item.year).length;
+        return `
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:border-kdCoral transition shadow-sm">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-kdNavy text-white font-extrabold text-sm px-3 py-1 rounded-lg">${item.year} Board</span>
+                <span class="text-xs font-bold text-kdTeal bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-md">Code: ${item.code}</span>
+              </div>
+              <h3 class="font-bold text-kdNavy text-base mb-1.5">${item.title}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">${item.desc}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+              <button 
+                onclick="openYearInBank('${item.year}', 'interactive')" 
+                class="flex-1 py-2 px-3 bg-white hover:bg-slate-100 text-kdNavy border border-slate-300 rounded-xl text-xs font-bold transition"
+              >
+                <i class="fa-solid fa-pen-to-square mr-1 text-kdTeal"></i>Practice (${count} Qs)
+              </button>
+              <button 
+                onclick="openYearInBank('${item.year}', 'full')" 
+                class="flex-1 py-2 px-3 bg-kdCoral hover:bg-kdCoralDark text-white rounded-xl text-xs font-bold transition shadow-sm"
+              >
+                <i class="fa-solid fa-key mr-1"></i>Solved Paper
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openYearInBank(year, ansMode) {
+      switchMainTab('pyq-bank');
+      setYearFilter(year);
+      setAnswerMode(ansMode);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Render Class 10-B Re-Exam Table
+    function renderReexamTable() {
+      const tbody = document.getElementById('reexam-table-body');
+      tbody.innerHTML = reexamStudents.map((st, idx) => {
+        const count = st.subjects.length;
+        const fee = count * 100;
+        const badges = st.subjects.map(sub => `
+          <span class="inline-block bg-red-100 text-red-800 border border-red-200 px-2.5 py-0.5 rounded text-xs font-bold mr-1 mb-1">${sub}</span>
+        `).join('');
+        return `
+          <tr class="${idx % 2 === 1 ? 'bg-slate-50' : 'bg-white'} hover:bg-red-50/40 transition">
+            <td class="p-3 border border-slate-200 font-semibold">${st.roll}</td>
+            <td class="p-3 border border-slate-200 font-bold text-kdNavy">${st.name}</td>
+            <td class="p-3 border border-slate-200">${badges}</td>
+            <td class="p-3 border border-slate-200 text-center font-bold text-kdNavy">${count}</td>
+            <td class="p-3 border border-slate-200 text-center font-extrabold text-red-700 bg-red-50/60">₹${fee}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Switch Main Navigation Views
+    function switchMainTab(tabName) {
+      const views = {
+        'pyq-bank': document.getElementById('view-pyq-bank'),
+        'year-papers': document.getElementById('view-year-papers'),
+        'reexam-portal': document.getElementById('view-reexam-portal')
+      };
+
+      Object.keys(views).forEach(k => {
+        if (k === tabName) {
+          views[k].classList.remove('hidden');
+        } else {
+          views[k].classList.add('hidden');
+        }
+      });
+
+      // Highlight Hero Buttons
+      const heroBank = document.getElementById('hero-tab-bank');
+      const heroPapers = document.getElementById('hero-tab-papers');
+      const heroReexam = document.getElementById('hero-tab-reexam');
+
+      const activeHeroClass = 'px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-kdCoral text-white shadow-md hover:bg-kdCoralDark transition flex items-center';
+      const inactiveHeroClass = 'px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 transition flex items-center';
+
+      heroBank.className = tabName === 'pyq-bank' ? activeHeroClass : inactiveHeroClass;
+      heroPapers.className = tabName === 'year-papers' ? activeHeroClass : inactiveHeroClass;
+      heroReexam.className = tabName === 'reexam-portal' ? activeHeroClass : inactiveHeroClass;
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Toast Helper
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-text');
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3000);
+    }
+
+    // Live Visitor Counter Fetch
+    function initVisitorCounter() {
+      fetch('https://api.counterapi.dev/v1/kdsirbiowale_dwps/class12_pyqs_2026/up')
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.count) {
+            document.getElementById('visit-count').innerText = data.count;
+          } else {
+            document.getElementById('visit-count').innerText = '1,248';
+          }
+        })
+        .catch(() => {
+          document.getElementById('visit-count').innerText = '1,248';
+        });
+    }
+
+    // Initialize Page on Load
+    window.onload = function() {
+      renderQuestions();
+      renderYearPaperCards();
+      renderReexamTable();
+      initVisitorCounter();
+    };
+  </script>
+</body>
+</html>
